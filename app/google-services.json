@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "553910238831",
+    "project_id": "attendflow-himel",
+    "storage_bucket": "attendflow-himel.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:553910238831:android:115e2fb5d755978654179a",
+        "android_client_info": {
+          "package_name": "com.attendflow.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPov1dYDvBh7xV7iF2LSrEQJ4P8hWzd20"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

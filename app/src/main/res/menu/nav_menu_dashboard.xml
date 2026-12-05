@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_check_in_out"
+            android:title="Check-In / Out" />
+
+        <item
+            android:id="@+id/nav_attendance_history"
+            android:title="Attendance History" />
+
+        <item
+            android:id="@+id/nav_leave"
+            android:title="Leave Management" />
+
+        <item
+            android:id="@+id/nav_field_work"
+            android:title="Field Work" />
+
+        <item
+            android:id="@+id/nav_profile"
+            android:title="My Profile" />
+
+        <item
+            android:id="@+id/nav_logout"
+            android:title="Logout" />
+    </group>
+
+</menu>
