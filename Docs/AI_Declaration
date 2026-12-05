@@ -4,8 +4,8 @@
 
 Name: MD HIMEL SARKER
 Student ID: 22301063
-Assignment: Milestone1
-Date: 15/11/2026
+Assignment: Milestone1 & Milestone2
+Date: 05/12/2026
 
 ------------------------------------------------------------
 1. AI TOOLS USED (check all that apply)
@@ -19,6 +19,8 @@ Date: 15/11/2026
 2. PURPOSE OF AI USE (check all that apply)
 ------------------------------------------------------------
 [ ] Learning/understanding concepts
+[ ] Debugging code
+[ ] Generating code snippets
 [ ] Design/styling ideas
 [ ] Image generation
 
@@ -46,6 +48,8 @@ Section: Mobile app wireframes, screen layouts, and navigation flow
 File: Schema Diagram.pdf
 Section: Database entities, attributes, primary keys, foreign keys, and relationships
 
+File: app
+
 
 ------------------------------------------------------------
 5. DECLARATION
@@ -57,6 +61,6 @@ I declare that:
 - I take full responsibility for my submission
 
 Signature: Himel
-Date: 15/11/2026
+Date: 05/12/2026
 
 ============================================================
