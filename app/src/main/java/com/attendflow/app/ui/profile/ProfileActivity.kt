@@ -3,14 +3,13 @@ package com.attendflow.app.ui.profile
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
-import android.widget.EditText
-import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.attendflow.app.databinding.ActivityProfileBinding
+import com.attendflow.app.databinding.DialogChangePasswordBinding
 import com.attendflow.app.utils.Resource
 import com.bumptech.glide.Glide
 
@@ -55,6 +54,9 @@ class ProfileActivity : AppCompatActivity() {
                         binding.etDepartment.setText(user.department)
                         binding.etDesignation.setText(user.role.replaceFirstChar { it.uppercase() })
                         binding.etJoiningDate.setText(if (user.joiningDate.isNotBlank()) user.joiningDate else "N/A")
+
+                        binding.tvHeaderName.text = user.name
+                        binding.tvHeaderSub.text = "ID: ${user.employeeId} | Dept: ${user.department}"
 
                         if (user.profileImageUrl.isNotBlank()) {
                             Glide.with(this)
@@ -123,35 +125,24 @@ class ProfileActivity : AppCompatActivity() {
     }
 
     private fun showChangePasswordDialog() {
-        val builder = AlertDialog.Builder(this)
-        builder.setTitle("Change Password")
+        val dialogBinding = DialogChangePasswordBinding.inflate(layoutInflater)
+        val dialog = AlertDialog.Builder(this)
+            .setView(dialogBinding.root)
+            .create()
 
-        val layout = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(50, 40, 50, 10)
-        }
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
-        val inputCurrent = EditText(this).apply {
-            hint = "Current Password"
-            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
-        }
-        val inputNew = EditText(this).apply {
-            hint = "New Password (min 6 chars)"
-            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
-        }
-
-        layout.addView(inputCurrent)
-        layout.addView(inputNew)
-        builder.setView(layout)
-
-        builder.setPositiveButton("Change") { _, _ ->
-            val currentPass = inputCurrent.text.toString().trim()
-            val newPass = inputNew.text.toString().trim()
-            viewModel.changePassword(currentPass, newPass)
-        }
-        builder.setNegativeButton("Cancel") { dialog, _ ->
+        dialogBinding.btnCancel.setOnClickListener {
             dialog.dismiss()
         }
-        builder.show()
+
+        dialogBinding.btnConfirm.setOnClickListener {
+            val currentPass = dialogBinding.etCurrentPassword.text.toString().trim()
+            val newPass = dialogBinding.etNewPassword.text.toString().trim()
+            viewModel.changePassword(currentPass, newPass)
+            dialog.dismiss()
+        }
+
+        dialog.show()
     }
 }

@@ -1,52 +1,52 @@
-# AttendFlow 📱
+# AttendFlow Enterprise
 
-**AttendFlow** is a modern, feature-rich Android application designed for smart attendance tracking, face verification with liveness detection, geofenced workplace validation, leave management, and field work GPS tracking.
-
----
-
-## 🚀 Key Features
-
-### 🔐 1. Authentication & Security
-- **Email & Password Authentication:** Secure login and registration powered by **Firebase Authentication**.
-- **Forgot Password:** Self-service password reset via email link.
-- **Persistent Session:** Auto-login for authenticated users across app sessions.
-
-### 👤 2. Face Verification & Liveness Detection
-- **ML Kit & CameraX:** Powered by **Google ML Kit Face Detection** and **CameraX**.
-- **Liveness Detection (Anti-Spoofing):** Real-time eye-blink detection to prevent photo spoofing before attendance or face registration.
-- **Firebase Storage:** Secure profile face image storage.
-
-### 📍 3. Geofencing & Workplace Validation
-- **GPS Distance Validation:** Validates that employees are within a 100-meter radius of the office before allowing check-in/out.
-- **Background Geofence Alerts:** Uses **Google Play Services Geofencing API** to send push notifications when entering or exiting the office zone.
-
-### ⏱️ 4. Attendance Check-In / Check-Out
-- **Real-Time Logging:** Automatic check-in and check-out time logging.
-- **Late Detection:** Automatically flags attendance as **Late** if checked in after office start time (e.g., 09:30 AM).
-- **Working Hours Calculator:** Automatically calculates total working hours.
-- **Attendance History:** Searchable history of past attendance records.
-
-### 🗺️ 5. Field Work Tracking & OpenStreetMap
-- **MapLibre Native Integration:** OpenStreetMap integration via **MapLibre Android SDK**.
-- **Live GPS Route Recording:** Periodically records user coordinates every 30 seconds during active field duties and syncs to Cloud Firestore.
-
-### 📝 6. Leave Management
-- **Apply for Leave:** Submit leave requests with types (*Sick, Casual, Annual, Emergency*), date picker ranges, and reasons.
-- **Status Filter Chips:** Filter leave applications by status (*All, Pending, Approved, Rejected*).
-
-### 👤 7. User Profile Management
-- View and update **Full Name**, **Phone Number**, **Email Address**, and **Department**.
-- View read-only company details: **Employee ID**, **Designation/Role**, and **Joining Date**.
-- Upload and change **Profile Picture** stored in Firebase Storage.
-- **Change Password:** Secure re-authentication and password update.
-
-### 🎨 8. Navigation Drawer & Material 3 UI
-- **Side Navigation Drawer:** Material 3 `DrawerLayout` + `NavigationView` with a hamburger toggle button (`☰`).
-- **Dynamic Header:** Live user profile picture, name, employee ID, and department displayed in the drawer header.
+**AttendFlow Enterprise** is an advanced, professional workforce and attendance management Android application developed by **NEXORA TECHNOLOGIES**. It provides secure employee authentication, biometric face recognition with liveness detection, GPS geofenced workplace validation, real-time field work tracking with OpenStreetMap, leave management, and personal attendance reporting.
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+## Key Features
+
+### 1. Authentication & Session Management
+- **Firebase Authentication:** Secure email and password login, registration, and password recovery.
+- **Session Persistence:** Automatic session maintenance ensuring employees remain logged in and retain biometric registration states across app sessions.
+
+### 2. Biometric Face Recognition & Liveness Detection
+- **Google ML Kit & CameraX:** Real-time facial landmark detection and processing.
+- **Liveness Verification:** Eye-blink detection to prevent photo spoofing during face registration and verification.
+- **Cloud Firestore Feature Vector Storage:** Stores 8-dimensional geometric facial feature vectors directly in Cloud Firestore (`users/{uid}`), eliminating Firebase Storage biometric dependencies.
+
+### 3. GPS Geofencing & Location Validation
+- **Office Geofence:** Configured for **BRAC University - Main Campus** (Lat: 23.774403, Lng: 90.424728, Radius: 150m).
+- **Haversine Distance Calculation:** Validates employee location accuracy and proximity before permitting attendance check-in and check-out.
+
+### 4. Attendance Check-In / Check-Out
+- **Sequential Validation:** Geofence verification and face verification prior to attendance logging.
+- **Automated Calculations:** Automatically records check-in and check-out timestamps, detects late arrivals and early departures, and computes total working hours and overtime.
+
+### 5. Attendance History & Filtering
+- **Flexible Date Filtering:** Supports `All`, `This Week`, and `This Month` views.
+- **Timezone Standardization:** Standardized using the `Asia/Dhaka` timezone with Monday start-of-week boundaries.
+
+### 6. Field Work Tracking & OpenStreetMap (OSMDroid)
+- **OSMDroid Integration:** Real interactive OpenStreetMap rendering with official OSM raster tiles and attribution.
+- **Live Route Tracking:** Records route points (`RoutePoint`) during active field duties with foreground service support and displays path polylines and markers on the map.
+
+### 7. Leave Management
+- **Leave Application:** Apply for Sick, Casual, Annual, or Emergency leave with start/end dates and reasons.
+- **Balance & History Tracking:** Tracks leave balances and application statuses (`Pending`, `Approved`, `Rejected`, `Cancelled`) with automatic balance refunds on cancellation.
+- **Spark Plan Optimized:** Operates without Firebase Storage attachments to comply with free-tier limitations.
+
+### 8. Employee Profile Management
+- **Profile Details:** View and edit personal information (Full Name, Phone Number, Department) and inspect employment details (Employee ID, Designation, Joining Date).
+- **Security:** Secure password update using Firebase Authentication.
+
+### 9. NEXORA Enterprise Design System
+- **Corporate Styling:** Built with a professional NEXORA palette (Primary Navy `#142B4A`, Primary Blue `#2878D0`, Background `#F4F6FA`, Surface White `#FFFFFF`, Border `#D5DCE7`).
+- **Material 3 Design:** Consistent typography, rounded cards (14dp - 20dp radii), and accessible contrast for inputs, dropdowns, and buttons.
+
+---
+
+## Tech Stack & Architecture
 
 - **Language:** Kotlin
 - **Architecture:** MVVM (Model-View-ViewModel) + Repository Pattern
@@ -55,32 +55,32 @@
 - **Firebase Services:**
   - Firebase Authentication
   - Cloud Firestore
-  - Firebase Storage
 - **Camera & AI:** CameraX, Google ML Kit Face Detection
-- **Location & Maps:** Google Play Services Location & Geofencing, MapLibre Native Android SDK (OpenStreetMap)
+- **Location & Maps:** Google Play Services Location, OSMDroid (OpenStreetMap)
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 com.attendflow.app
 ├── data
-│   ├── model          # User, Attendance, Leave, FieldWork, RoutePoint, OfficeLocation
+│   ├── model          # User, Attendance, Leave, FieldWork, RoutePoint, OfficeLocation, LeaveBalance
 │   └── repository     # AuthRepository, UserRepository, AttendanceRepository, LeaveRepository, FieldWorkRepository
+├── service            # LocationTrackingService
 ├── ui
-│   ├── attendance     # CheckInOutActivity, AttendanceHistoryActivity
+│   ├── attendance     # CheckInOutActivity, AttendanceHistoryActivity, AttendanceAdapter
 │   ├── auth           # LoginActivity, RegisterActivity, ForgotPasswordActivity, FaceVerificationActivity
 │   ├── dashboard      # DashboardActivity, DashboardViewModel
-│   ├── fieldwork      # FieldWorkActivity, FieldWorkViewModel
-│   ├── leave          # LeaveManagementActivity, LeaveManagementViewModel
+│   ├── fieldwork      # FieldWorkActivity, FieldWorkViewModel, FieldWorkAdapter
+│   ├── leave          # LeaveManagementActivity, LeaveManagementViewModel, LeaveAdapter
 │   └── profile        # ProfileActivity, ProfileViewModel
-└── utils              # GeofenceHelper, GeofenceBroadcastReceiver, LocationUtils, ValidationUtils, Resource
+└── utils              # GeofenceHelper, GeofenceBroadcastReceiver, LocationUtils, FaceEmbeddingUtils, ValidationUtils, Resource
 ```
 
 ---
 
-## ⚡ Getting Started & Setup
+## Getting Started & Setup
 
 1. **Clone the repository:**
    ```bash
@@ -93,12 +93,12 @@ com.attendflow.app
    - Create a project on [Firebase Console](https://console.firebase.google.com/).
    - Add an Android app with package name `com.attendflow.app`.
    - Download `google-services.json` and place it inside the `app/` folder.
-   - Enable **Authentication (Email/Password)**, **Cloud Firestore**, and **Firebase Storage**.
+   - Enable **Authentication (Email/Password)** and **Cloud Firestore**.
 4. **Build & Run:**
    - Sync Gradle and run the app on an Android device or Emulator (Android 7.0+ / API 24+).
 
 ---
 
-## 📜 License
+## License
 
-This project is open source and available under the [MIT License](LICENSE).
+This project is proprietary software developed for **NEXORA TECHNOLOGIES**.

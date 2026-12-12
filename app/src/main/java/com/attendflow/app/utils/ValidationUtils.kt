@@ -1,11 +1,11 @@
 package com.attendflow.app.utils
 
-import android.util.Patterns
-
 object ValidationUtils {
 
+    private val EMAIL_REGEX = Regex("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,6}$")
+
     fun isValidEmail(email: String): Boolean {
-        return email.isNotBlank() && Patterns.EMAIL_ADDRESS.matcher(email).matches()
+        return email.isNotBlank() && EMAIL_REGEX.matches(email)
     }
 
     fun isValidPassword(password: String): Boolean {

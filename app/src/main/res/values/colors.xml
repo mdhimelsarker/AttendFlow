@@ -1,13 +1,23 @@
 <resources>
-    <color name="primary">#6200EE</color>
-    <color name="primary_variant">#3700B3</color>
-    <color name="secondary">#03DAC6</color>
-    <color name="secondary_variant">#018786</color>
-    <color name="background">#FFFFFF</color>
+    <color name="primary">#142B4A</color>
+    <color name="primary_variant">#0D1D33</color>
+    <color name="secondary">#2878D0</color>
+    <color name="secondary_variant">#1E5CA0</color>
+    <color name="accent_teal">#14B8A6</color>
+    <color name="background">#F3F6FA</color>
     <color name="surface">#FFFFFF</color>
-    <color name="error">#B00020</color>
+    <color name="secondary_background">#E8EEF5</color>
+    <color name="text_primary">#172033</color>
+    <color name="text_secondary">#526075</color>
+    <color name="text_hint">#8993A4</color>
+    <color name="border_color">#D5DCE7</color>
+    <color name="focus_border">#2878D0</color>
+    <color name="success">#16A36A</color>
+    <color name="warning">#F2A93B</color>
+    <color name="error">#D94848</color>
+    <color name="info">#2878D0</color>
     <color name="on_primary">#FFFFFF</color>
-    <color name="on_secondary">#000000</color>
-    <color name="on_background">#000000</color>
-    <color name="on_surface">#000000</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="on_background">#172033</color>
+    <color name="on_surface">#172033</color>
 </resources>

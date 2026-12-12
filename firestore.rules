@@ -1,0 +1,87 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isActiveUser() {
+      return isAuthenticated() && getUserData().isActive == true;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && getUserData().role == 'admin';
+    }
+
+    // Users Collection Rules
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (isOwner(userId) || isAdmin());
+      allow create: if isOwner(userId)
+        && request.resource.data.role == 'employee'
+        && request.resource.data.isActive == true;
+      allow update: if isAuthenticated() && (
+        (isOwner(userId) && request.resource.data.role == resource.data.role && request.resource.data.isActive == resource.data.isActive) ||
+        isAdmin()
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Attendance Collection Rules
+    match /attendance/{attendanceId} {
+      allow read: if isAuthenticated() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isActiveUser() && request.resource.data.uid == request.auth.uid;
+      allow update: if isActiveUser() && resource.data.uid == request.auth.uid;
+      allow delete: if isAdmin();
+    }
+
+    // Leaves Collection Rules
+    match /leaves/{leaveId} {
+      allow read: if isAuthenticated() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isActiveUser() && request.resource.data.uid == request.auth.uid;
+      allow update: if isAuthenticated() && (
+        (resource.data.uid == request.auth.uid && request.resource.data.status == 'Cancelled' && resource.data.status in ['Pending', 'Approved']) ||
+        isAdmin()
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Leave Balances Collection Rules
+    match /leave_balances/{userId} {
+      allow read: if isAuthenticated() && (isOwner(userId) || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    // Field Work Collection Rules
+    match /field_work/{fieldWorkId} {
+      allow read: if isAuthenticated() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isActiveUser() && request.resource.data.uid == request.auth.uid;
+      allow update: if isActiveUser() && (
+        (resource.data.uid == request.auth.uid && resource.data.status == 'Active' && request.resource.data.status in ['Active', 'Completed']) ||
+        isAdmin()
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Field Work Assignments Collection Rules
+    match /field_work_assignments/{assignmentId} {
+      allow read: if isAuthenticated() && (resource.data.assignedToUid == request.auth.uid || isAdmin());
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Settings Collection Rules (Office location)
+    match /settings/{settingId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+  }
+}

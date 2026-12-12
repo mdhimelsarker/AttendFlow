@@ -20,7 +20,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/primary"
-            app:title="AttendFlow Dashboard"
+            app:title="AttendFlow"
             app:titleTextColor="@color/on_primary"
             app:navigationIcon="@drawable/ic_hamburger_menu" />
 
@@ -39,10 +39,94 @@
                     android:id="@+id/cardHeader"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="4dp"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="6dp"
                     app:cardBackgroundColor="@color/primary"
+                    app:strokeWidth="0dp"
                     app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="24dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="NEXORA TECHNOLOGIES"
+                                    android:textColor="#93C5FD"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold"
+                                    android:letterSpacing="0.15" />
+
+                                <TextView
+                                    android:id="@+id/tvWelcomeName"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Welcome, User"
+                                    android:textSize="22sp"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/on_primary"
+                                    android:layout_marginTop="4dp" />
+                            </LinearLayout>
+
+                            <ImageView
+                                android:id="@+id/ivHeaderLogo"
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:src="@drawable/ic_nexora_logo"
+                                android:background="#FFFFFF"
+                                android:padding="6dp"
+                                android:contentDescription="Nexora Logo" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvEmployeeDetails"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ID: -- | Dept: --"
+                            android:textSize="13sp"
+                            android:textColor="#E2E8F0"
+                            android:layout_marginTop="12dp" />
+
+                        <TextView
+                            android:id="@+id/tvDateTime"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Date: --"
+                            android:textSize="13sp"
+                            android:textColor="#CBD5E1"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Today's Attendance Status Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardStatus"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="3dp"
+                    app:cardBackgroundColor="@color/surface"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="#E2E8F0"
+                    app:layout_constraintTop_toBottomOf="@id/cardHeader"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent">
 
@@ -53,77 +137,28 @@
                         android:padding="20dp">
 
                         <TextView
-                            android:id="@+id/tvWelcomeName"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Welcome, User"
-                            android:textSize="22sp"
+                            android:text="Today's Attendance Status"
+                            android:textSize="15sp"
                             android:textStyle="bold"
-                            android:textColor="@color/on_primary" />
-
-                        <TextView
-                            android:id="@+id/tvEmployeeDetails"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="ID: -- | Dept: --"
-                            android:textSize="14sp"
-                            android:textColor="#E0E0E0"
-                            android:layout_marginTop="4dp" />
-
-                        <TextView
-                            android:id="@+id/tvDateTime"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Date: --"
-                            android:textSize="14sp"
-                            android:textColor="#E0E0E0"
-                            android:layout_marginTop="8dp" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Today's Attendance Status Card -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardStatus"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="2dp"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="#E0E0E0"
-                    app:layout_constraintTop_toBottomOf="@id/cardHeader"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Today's Attendance"
-                            android:textSize="16sp"
-                            android:textStyle="bold"
-                            android:textColor="@color/primary" />
+                            android:textColor="@color/text_primary" />
 
                         <TextView
                             android:id="@+id/tvAttendanceStatus"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Status: Not Checked In"
-                            android:textSize="15sp"
+                            android:textSize="14sp"
                             android:textStyle="bold"
-                            android:textColor="#757575"
+                            android:textColor="@color/warning"
                             android:layout_marginTop="8dp" />
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
-                            android:layout_marginTop="8dp">
+                            android:layout_marginTop="12dp">
 
                             <TextView
                                 android:id="@+id/tvCheckInTime"
@@ -131,7 +166,8 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:text="Check-In: --"
-                                android:textSize="13sp" />
+                                android:textSize="13sp"
+                                android:textColor="@color/text_secondary" />
 
                             <TextView
                                 android:id="@+id/tvCheckOutTime"
@@ -139,7 +175,8 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:text="Check-Out: --"
-                                android:textSize="13sp" />
+                                android:textSize="13sp"
+                                android:textColor="@color/text_secondary" />
                         </LinearLayout>
 
                         <TextView
@@ -148,81 +185,98 @@
                             android:layout_height="wrap_content"
                             android:text="Working Hours: --"
                             android:textSize="13sp"
-                            android:layout_marginTop="4dp" />
+                            android:textColor="@color/text_secondary"
+                            android:layout_marginTop="6dp" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Quick Navigation Grid / Buttons -->
+                <!-- Quick Actions Section Title -->
+                <TextView
+                    android:id="@+id/tvQuickActionsTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Quick Actions"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/primary"
+                    android:layout_marginTop="20dp"
+                    app:layout_constraintTop_toBottomOf="@id/cardStatus"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <!-- Quick Navigation Grid (2x2 Cards for primary employee actions) -->
                 <GridLayout
                     android:id="@+id/gridLayout"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="12dp"
                     android:columnCount="2"
-                    app:layout_constraintTop_toBottomOf="@id/cardStatus"
+                    app:layout_constraintTop_toBottomOf="@id/tvQuickActionsTitle"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent">
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnCheckInOut"
                         android:layout_width="0dp"
-                        android:layout_height="70dp"
+                        android:layout_height="80dp"
                         android:layout_rowWeight="1"
                         android:layout_columnWeight="1"
                         android:layout_margin="6dp"
                         android:text="Check-In / Out"
-                        android:textSize="14sp" />
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/primary"
+                        app:backgroundTint="@color/surface"
+                        app:strokeColor="@color/border_color"
+                        app:strokeWidth="1dp"
+                        app:cornerRadius="14dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnAttendanceHistory"
                         android:layout_width="0dp"
-                        android:layout_height="70dp"
+                        android:layout_height="80dp"
                         android:layout_rowWeight="1"
                         android:layout_columnWeight="1"
                         android:layout_margin="6dp"
-                        android:text="History"
-                        android:textSize="14sp" />
+                        android:text="Attendance History"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/primary"
+                        app:backgroundTint="@color/surface"
+                        app:strokeColor="@color/border_color"
+                        app:strokeWidth="1dp"
+                        app:cornerRadius="14dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnLeaveManagement"
                         android:layout_width="0dp"
-                        android:layout_height="70dp"
+                        android:layout_height="80dp"
                         android:layout_rowWeight="1"
                         android:layout_columnWeight="1"
                         android:layout_margin="6dp"
-                        android:text="Leave"
-                        android:textSize="14sp" />
+                        android:text="Leave Management"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/primary"
+                        app:backgroundTint="@color/surface"
+                        app:strokeColor="@color/border_color"
+                        app:strokeWidth="1dp"
+                        app:cornerRadius="14dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnFieldWork"
                         android:layout_width="0dp"
-                        android:layout_height="70dp"
+                        android:layout_height="80dp"
                         android:layout_rowWeight="1"
                         android:layout_columnWeight="1"
                         android:layout_margin="6dp"
                         android:text="Field Work"
-                        android:textSize="14sp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnProfile"
-                        android:layout_width="0dp"
-                        android:layout_height="70dp"
-                        android:layout_rowWeight="1"
-                        android:layout_columnWeight="1"
-                        android:layout_margin="6dp"
-                        android:text="My Profile"
-                        android:textSize="14sp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnLogout"
-                        android:layout_width="0dp"
-                        android:layout_height="70dp"
-                        android:layout_rowWeight="1"
-                        android:layout_columnWeight="1"
-                        android:layout_margin="6dp"
-                        android:text="Logout"
                         android:textSize="14sp"
-                        app:backgroundTint="@color/error" />
+                        android:textStyle="bold"
+                        android:textColor="@color/primary"
+                        app:backgroundTint="@color/surface"
+                        app:strokeColor="@color/border_color"
+                        app:strokeWidth="1dp"
+                        app:cornerRadius="14dp" />
                 </GridLayout>
 
                 <ProgressBar

@@ -1,6 +1,8 @@
 package com.attendflow.app.ui.leave
 
 import android.app.DatePickerDialog
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
@@ -8,6 +10,7 @@ import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.attendflow.app.R
 import com.attendflow.app.databinding.ActivityLeaveManagementBinding
 import com.attendflow.app.utils.Resource
 import java.util.Calendar
@@ -30,11 +33,12 @@ class LeaveManagementActivity : AppCompatActivity() {
         setupListeners()
 
         viewModel.loadLeaveHistory()
+        viewModel.loadLeaveBalance()
     }
 
     private fun setupDropdown() {
         val leaveTypes = listOf("Sick", "Casual", "Annual", "Emergency")
-        val adapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, leaveTypes)
+        val adapter = ArrayAdapter(this, R.layout.item_dropdown, leaveTypes)
         binding.actvLeaveType.setAdapter(adapter)
     }
 
@@ -69,12 +73,43 @@ class LeaveManagementActivity : AppCompatActivity() {
     }
 
     private fun setupRecyclerView() {
-        leaveAdapter = LeaveAdapter(listOf())
+        leaveAdapter = LeaveAdapter(
+            listOf(),
+            onCancelClick = { leave -> viewModel.cancelLeave(leave.leaveId) },
+            onViewAttachment = { leave ->
+                if (leave.supportingDocumentUrl.isNotBlank()) {
+                    try {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(leave.supportingDocumentUrl))
+                        startActivity(intent)
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                        Toast.makeText(this, "No application found to open attachment", Toast.LENGTH_SHORT).show()
+                    }
+                } else {
+                    Toast.makeText(this, "No attachment available", Toast.LENGTH_SHORT).show()
+                }
+            }
+        )
         binding.recyclerViewLeaves.layoutManager = LinearLayoutManager(this)
         binding.recyclerViewLeaves.adapter = leaveAdapter
     }
 
     private fun setupObservers() {
+        viewModel.balanceState.observe(this) { resource ->
+            when (resource) {
+                is Resource.Success -> {
+                    val bal = resource.data
+                    if (bal != null) {
+                        val sickRem = bal.sickTotal - bal.sickUsed
+                        val casualRem = bal.casualTotal - bal.casualUsed
+                        val annualRem = bal.annualTotal - bal.annualUsed
+                        binding.tvLeaveBalance.text = "Balance: Sick ($sickRem/${bal.sickTotal}) | Casual ($casualRem/${bal.casualTotal}) | Annual ($annualRem/${bal.annualTotal})"
+                    }
+                }
+                else -> {}
+            }
+        }
+
         viewModel.leaveListState.observe(this) { resource ->
             when (resource) {
                 is Resource.Loading -> {

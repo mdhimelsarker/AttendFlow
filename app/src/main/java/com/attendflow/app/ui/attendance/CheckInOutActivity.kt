@@ -9,6 +9,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.attendflow.app.data.model.OfficeLocation
+import com.attendflow.app.data.repository.GeofenceRepository
 import com.attendflow.app.databinding.ActivityCheckInOutBinding
 import com.attendflow.app.ui.auth.FaceVerificationActivity
 import com.attendflow.app.utils.LocationUtils
@@ -133,15 +135,15 @@ class CheckInOutActivity : AppCompatActivity() {
 
     private fun setupListeners() {
         binding.btnCheckIn.setOnClickListener {
-            verifyLocationAndProceed { lat, lng ->
-                pendingAction = { viewModel.checkIn(lat, lng) }
+            verifyLocationAndProceed { lat, lng, acc, workplace ->
+                pendingAction = { viewModel.checkIn(lat, lng, accuracy = acc, workplaceId = workplace.workplaceId, workplaceName = workplace.officeName) }
                 launchFaceVerification()
             }
         }
 
         binding.btnCheckOut.setOnClickListener {
-            verifyLocationAndProceed { lat, lng ->
-                pendingAction = { viewModel.checkOut(lat, lng) }
+            verifyLocationAndProceed { lat, lng, acc, _ ->
+                pendingAction = { viewModel.checkOut(lat, lng, accuracy = acc) }
                 launchFaceVerification()
             }
         }
@@ -154,17 +156,28 @@ class CheckInOutActivity : AppCompatActivity() {
         faceVerificationLauncher.launch(intent)
     }
 
-    private fun verifyLocationAndProceed(onVerified: (Double, Double) -> Unit) {
+    private fun verifyLocationAndProceed(onVerified: (Double, Double, Float, OfficeLocation) -> Unit) {
         if (!LocationUtils.hasLocationPermissions(this)) {
             Toast.makeText(this, "Location permission not granted", Toast.LENGTH_SHORT).show()
             checkLocationPermissions()
             return
         }
 
+        if (!LocationUtils.isGpsEnabled(this)) {
+            AlertDialog.Builder(this)
+                .setTitle("GPS Disabled")
+                .setMessage("Please enable GPS / Location services to perform attendance check-in or check-out.")
+                .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
+                .show()
+            return
+        }
+
         binding.progressBar.visibility = View.VISIBLE
         CoroutineScope(Dispatchers.IO).launch {
             val location = LocationUtils.getCurrentLocation(this@CheckInOutActivity)
-            val office = LocationUtils.fetchOfficeLocation()
+            val uid = viewModel.currentUser?.uid ?: ""
+            val geofenceRepo = GeofenceRepository()
+            val workplaces = geofenceRepo.getAssignedWorkplaces(uid).getOrDefault(emptyList())
 
             withContext(Dispatchers.Main) {
                 binding.progressBar.visibility = View.GONE
@@ -174,22 +187,26 @@ class CheckInOutActivity : AppCompatActivity() {
                     return@withContext
                 }
 
-                val distance = LocationUtils.calculateDistance(
+                if (LocationUtils.isStaleLocation(location, 120000)) {
+                    Toast.makeText(this@CheckInOutActivity, "GPS location is stale. Please wait for a fresh GPS fix.", Toast.LENGTH_LONG).show()
+                    return@withContext
+                }
+
+                val validation = LocationUtils.validateLocationInWorkplaces(
                     location.latitude,
                     location.longitude,
-                    office.officeLat,
-                    office.officeLng
+                    workplaces
                 )
 
-                if (distance > office.geofenceRadiusMeters) {
-                    val distanceFormatted = String.format(Locale.getDefault(), "%.1f", distance)
+                if (!validation.isInside) {
                     AlertDialog.Builder(this@CheckInOutActivity)
                         .setTitle("Outside Workplace Geofence")
-                        .setMessage("You are $distanceFormatted meters away from ${office.officeName}. You must be within ${office.geofenceRadiusMeters} meters to check-in/out.")
+                        .setMessage(validation.message)
                         .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
                         .show()
                 } else {
-                    onVerified(location.latitude, location.longitude)
+                    val targetWorkplace = validation.closestWorkplace ?: OfficeLocation()
+                    onVerified(location.latitude, location.longitude, location.accuracy, targetWorkplace)
                 }
             }
         }

@@ -65,8 +65,8 @@ dependencies {
     // Location & Geofencing
     implementation("com.google.android.gms:play-services-location:21.2.0")
 
-    // MapLibre Native for OpenStreetMap
-    implementation("org.maplibre.gl:android-sdk:11.8.0")
+    // OSMDroid for OpenStreetMap
+    implementation("org.osmdroid:osmdroid-android:6.1.18")
 
     // CameraX
     val cameraxVersion = "1.3.4"

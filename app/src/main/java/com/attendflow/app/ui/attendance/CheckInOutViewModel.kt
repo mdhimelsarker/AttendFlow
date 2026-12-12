@@ -21,7 +21,7 @@ class CheckInOutViewModel : ViewModel() {
     private val _actionState = MutableLiveData<Resource<String>>()
     val actionState: LiveData<Resource<String>> = _actionState
 
-    val currentUser = authRepository.currentUser
+    val currentUser get() = authRepository.currentUser
 
     fun loadTodayAttendance() {
         val user = currentUser ?: return
@@ -36,13 +36,31 @@ class CheckInOutViewModel : ViewModel() {
         }
     }
 
-    fun checkIn(lat: Double, lng: Double) {
+    fun checkIn(
+        lat: Double,
+        lng: Double,
+        accuracy: Float = 0.0f,
+        workplaceId: String = "",
+        workplaceName: String = "",
+        faceRef: String = ""
+    ) {
         val user = currentUser ?: return
         _actionState.value = Resource.Loading()
         viewModelScope.launch {
-            val result = attendanceRepository.checkIn(user.uid, lat, lng)
+            val result = attendanceRepository.checkIn(
+                user.uid,
+                lat,
+                lng,
+                accuracy = accuracy,
+                workplaceId = workplaceId,
+                workplaceName = workplaceName,
+                faceVerified = true,
+                faceRef = faceRef
+            )
             if (result.isSuccess) {
-                _actionState.value = Resource.Success("Checked in successfully at office location!")
+                val att = result.getOrNull()!!
+                val msg = if (att.isLate) "Checked in (Late arrival recorded)" else "Checked in successfully!"
+                _actionState.value = Resource.Success(msg)
                 loadTodayAttendance()
             } else {
                 _actionState.value = Resource.Error(result.exceptionOrNull()?.message ?: "Check-in failed")
@@ -50,13 +68,15 @@ class CheckInOutViewModel : ViewModel() {
         }
     }
 
-    fun checkOut(lat: Double, lng: Double) {
+    fun checkOut(lat: Double, lng: Double, accuracy: Float = 0.0f) {
         val user = currentUser ?: return
         _actionState.value = Resource.Loading()
         viewModelScope.launch {
-            val result = attendanceRepository.checkOut(user.uid, lat, lng)
+            val result = attendanceRepository.checkOut(user.uid, lat, lng, accuracy = accuracy)
             if (result.isSuccess) {
-                _actionState.value = Resource.Success("Checked out successfully!")
+                val att = result.getOrNull()!!
+                val msg = "Checked out! Duration: ${att.totalWorkingHours} (Status: ${att.status})"
+                _actionState.value = Resource.Success(msg)
                 loadTodayAttendance()
             } else {
                 _actionState.value = Resource.Error(result.exceptionOrNull()?.message ?: "Check-out failed")

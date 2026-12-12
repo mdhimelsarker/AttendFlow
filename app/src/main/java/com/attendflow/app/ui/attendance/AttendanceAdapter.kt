@@ -7,8 +7,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.attendflow.app.data.model.Attendance
 import com.attendflow.app.databinding.ItemAttendanceBinding
 
-class AttendanceAdapter(private var attendanceList: List<Attendance>) :
-    RecyclerView.Adapter<AttendanceAdapter.AttendanceViewHolder>() {
+class AttendanceAdapter(
+    private var attendanceList: List<Attendance>,
+    private val onItemClick: (Attendance) -> Unit
+) : RecyclerView.Adapter<AttendanceAdapter.AttendanceViewHolder>() {
 
     fun updateList(newList: List<Attendance>) {
         attendanceList = newList
@@ -42,6 +44,10 @@ class AttendanceAdapter(private var attendanceList: List<Attendance>) :
             } else {
                 tvStatus.setBackgroundColor(Color.parseColor("#E8F5E9"))
                 tvStatus.setTextColor(Color.parseColor("#2E7D32"))
+            }
+
+            root.setOnClickListener {
+                onItemClick(item)
             }
         }
     }

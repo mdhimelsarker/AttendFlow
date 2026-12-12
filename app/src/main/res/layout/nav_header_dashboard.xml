@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="176dp"
+    android:layout_height="190dp"
     android:background="@color/primary"
     android:gravity="bottom"
     android:orientation="vertical"
@@ -9,18 +9,28 @@
 
     <ImageView
         android:id="@+id/navHeaderImage"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
         android:background="#FFFFFF"
         android:scaleType="centerCrop"
         android:contentDescription="User Avatar"
-        android:src="@mipmap/ic_launcher" />
+        android:src="@drawable/ic_nexora_logo" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="NEXORA TECHNOLOGIES"
+        android:textColor="#93C5FD"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.15" />
 
     <TextView
         android:id="@+id/navHeaderName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="2dp"
         android:text="AttendFlow User"
         android:textColor="#FFFFFF"
         android:textSize="18sp"
@@ -31,7 +41,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="ID: -- | Dept: --"
-        android:textColor="#E0E0E0"
-        android:textSize="13sp" />
+        android:textColor="#CBD5E1"
+        android:textSize="12sp" />
 
 </LinearLayout>

@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.attendflow.app.databinding.ActivityRegisterBinding
 import com.attendflow.app.ui.dashboard.DashboardActivity
@@ -34,8 +35,16 @@ class RegisterActivity : AppCompatActivity() {
                 is Resource.Success -> {
                     binding.progressBar.visibility = View.GONE
                     binding.btnRegister.isEnabled = true
-                    Toast.makeText(this, "Registration Successful!", Toast.LENGTH_SHORT).show()
-                    navigateToDashboard()
+                    
+                    AlertDialog.Builder(this)
+                        .setTitle("Registration Successful")
+                        .setMessage("Your account has been registered successfully. A verification email has been sent to your email address.")
+                        .setPositiveButton("Continue to Dashboard") { dialog, _ ->
+                            dialog.dismiss()
+                            navigateToDashboard()
+                        }
+                        .setCancelable(false)
+                        .show()
                 }
                 is Resource.Error -> {
                     binding.progressBar.visibility = View.GONE

@@ -15,7 +15,6 @@ import com.google.android.gms.location.LocationServices
 class GeofenceHelper(private val context: Context) {
 
     private val geofencingClient = LocationServices.getGeofencingClient(context)
-
     private var pendingIntent: PendingIntent? = null
 
     private fun getGeofencePendingIntent(): PendingIntent {
@@ -34,34 +33,58 @@ class GeofenceHelper(private val context: Context) {
 
     @SuppressLint("MissingPermission")
     fun registerOfficeGeofence(office: OfficeLocation) {
+        registerWorkplacesGeofences(listOf(office))
+    }
+
+    @SuppressLint("MissingPermission")
+    fun registerWorkplacesGeofences(workplaces: List<OfficeLocation>) {
         try {
             val hasFine = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
             if (!hasFine) return
 
-            val geofence = Geofence.Builder()
-                .setRequestId("OFFICE_GEOFENCE_ID")
-                .setCircularRegion(
-                    office.officeLat,
-                    office.officeLng,
-                    office.geofenceRadiusMeters.toFloat()
-                )
-                .setExpirationDuration(Geofence.NEVER_EXPIRE)
-                .setTransitionTypes(Geofence.GEOFENCE_TRANSITION_ENTER or Geofence.GEOFENCE_TRANSITION_EXIT)
-                .build()
+            val activeWorkplaces = workplaces.filter { it.isActive || it.active }
+            if (activeWorkplaces.isEmpty()) return
+
+            val geofenceList = activeWorkplaces.map { office ->
+                Geofence.Builder()
+                    .setRequestId(if (office.geofenceId.isNotBlank()) office.geofenceId else "BRAC_UNIVERSITY_MAIN_GEOFENCE")
+                    .setCircularRegion(
+                        office.officeLat,
+                        office.officeLng,
+                        office.geofenceRadiusMeters.toFloat()
+                    )
+                    .setExpirationDuration(Geofence.NEVER_EXPIRE)
+                    .setTransitionTypes(Geofence.GEOFENCE_TRANSITION_ENTER or Geofence.GEOFENCE_TRANSITION_EXIT)
+                    .setNotificationResponsiveness(1000)
+                    .build()
+            }
 
             val geofencingRequest = GeofencingRequest.Builder()
                 .setInitialTrigger(GeofencingRequest.INITIAL_TRIGGER_ENTER)
-                .addGeofence(geofence)
+                .addGeofences(geofenceList)
                 .build()
 
-            geofencingClient.addGeofences(geofencingRequest, getGeofencePendingIntent()).run {
-                addOnSuccessListener {
-                    // Geofence added successfully
-                }
-                addOnFailureListener {
-                    // Failed to add geofence
+            // Remove existing geofences first to prevent duplicates
+            geofencingClient.removeGeofences(getGeofencePendingIntent()).run {
+                addOnCompleteListener {
+                    geofencingClient.addGeofences(geofencingRequest, getGeofencePendingIntent()).run {
+                        addOnSuccessListener {
+                            // Geofences added successfully
+                        }
+                        addOnFailureListener { e ->
+                            e.printStackTrace()
+                        }
+                    }
                 }
             }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    fun removeGeofences() {
+        try {
+            geofencingClient.removeGeofences(getGeofencePendingIntent())
         } catch (e: Exception) {
             e.printStackTrace()
         }

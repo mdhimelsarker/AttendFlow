@@ -160,6 +160,10 @@ class DashboardActivity : AppCompatActivity() {
                 is Resource.Error -> {
                     binding.progressBar.visibility = View.GONE
                     Toast.makeText(this, resource.message ?: "Failed to load profile", Toast.LENGTH_SHORT).show()
+                    if (resource.message?.contains("deactivated", ignoreCase = true) == true ||
+                        resource.message?.contains("not logged in", ignoreCase = true) == true) {
+                        navigateToLogin()
+                    }
                 }
             }
         }
@@ -237,22 +241,12 @@ class DashboardActivity : AppCompatActivity() {
             startActivity(Intent(this, AttendanceHistoryActivity::class.java))
         }
 
-        binding.btnProfile.setOnClickListener {
-            startActivity(Intent(this, ProfileActivity::class.java))
-        }
-
         binding.btnLeaveManagement.setOnClickListener {
             startActivity(Intent(this, LeaveManagementActivity::class.java))
         }
 
         binding.btnFieldWork.setOnClickListener {
             startActivity(Intent(this, FieldWorkActivity::class.java))
-        }
-
-        binding.btnLogout.setOnClickListener {
-            viewModel.logout()
-            Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show()
-            navigateToLogin()
         }
     }
 

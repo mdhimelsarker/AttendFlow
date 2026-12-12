@@ -8,14 +8,14 @@
     android:background="@color/background"
     tools:context=".ui.fieldwork.FieldWorkActivity">
 
-    <!-- MapLibre MapView -->
-    <org.maplibre.android.maps.MapView
+    <!-- OSMDroid OpenStreetMap View -->
+    <org.osmdroid.views.MapView
         android:id="@+id/mapView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- Control Panel -->
+    <!-- Control Panel & History -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -23,6 +23,13 @@
         android:padding="16dp"
         android:background="#FFFFFF"
         android:elevation="8dp">
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilTaskDesc"
@@ -72,6 +79,22 @@
                 android:enabled="false"
                 app:backgroundTint="#D32F2F" />
         </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Field Work History"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewHistory"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            tools:listitem="@layout/item_field_work" />
     </LinearLayout>
 
 </LinearLayout>

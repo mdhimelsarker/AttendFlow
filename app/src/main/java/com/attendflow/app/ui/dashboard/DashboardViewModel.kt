@@ -24,7 +24,7 @@ class DashboardViewModel : ViewModel() {
     private val _attendanceState = MutableLiveData<Resource<Attendance?>>()
     val attendanceState: LiveData<Resource<Attendance?>> = _attendanceState
 
-    val currentUser = authRepository.currentUser
+    val currentUser get() = authRepository.currentUser
 
     fun loadDashboardData() {
         val user = currentUser
@@ -39,7 +39,13 @@ class DashboardViewModel : ViewModel() {
         viewModelScope.launch {
             val userResult = userRepository.getUserProfile(user.uid)
             if (userResult.isSuccess) {
-                _userState.value = Resource.Success(userResult.getOrNull()!!)
+                val userProfile = userResult.getOrNull()!!
+                if (!userProfile.isActive) {
+                    authRepository.logout()
+                    _userState.value = Resource.Error("Account has been deactivated. Please contact administrator.")
+                } else {
+                    _userState.value = Resource.Success(userProfile)
+                }
             } else {
                 _userState.value = Resource.Error(userResult.exceptionOrNull()?.message ?: "Failed to load profile")
             }

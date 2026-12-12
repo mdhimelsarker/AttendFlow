@@ -62,6 +62,16 @@
             android:layout_marginTop="6dp" />
 
         <TextView
+            android:id="@+id/tvComments"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Comments: Approved by Manager"
+            android:textSize="13sp"
+            android:textColor="#2E7D32"
+            android:visibility="gone"
+            android:layout_marginTop="4dp" />
+
+        <TextView
             android:id="@+id/tvAppliedAt"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -69,6 +79,33 @@
             android:textSize="12sp"
             android:textColor="#9E9E9E"
             android:layout_marginTop="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="4dp"
+            android:gravity="end">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnViewAttachment"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="View Attachment"
+                android:textColor="@color/secondary"
+                android:visibility="gone"
+                android:layout_marginEnd="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCancel"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cancel Request"
+                android:textColor="#C62828"
+                android:visibility="gone" />
+        </LinearLayout>
 
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
