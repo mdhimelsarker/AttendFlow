@@ -44,6 +44,9 @@
 - **Corporate Styling:** Built with a professional NEXORA palette (Primary Navy `#142B4A`, Primary Blue `#2878D0`, Background `#F4F6FA`, Surface White `#FFFFFF`, Border `#D5DCE7`).
 - **Material 3 Design:** Consistent typography, rounded cards (14dp - 20dp radii), and accessible contrast for inputs, dropdowns, and buttons.
 
+### 10. Web Admin Dashboard (Future Work / Partially Developed)
+- **Admin Portal:** A companion web administration panel ([NEXORA Admin Dashboard](https://nexora-admin-himel15.vercel.app/)) currently under partial development. Designed to provide HR and administrators with centralized monitoring of employee attendance, leave requests, and field work tracking.
+
 ---
 
 ## Tech Stack & Architecture
