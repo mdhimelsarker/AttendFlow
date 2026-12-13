@@ -236,7 +236,6 @@ class FaceVerificationActivity : AppCompatActivity() {
             "uid" to uid,
             "isFaceRegistered" to true,
             "faceFeatureVector" to vector,
-            "isFaceApproved" to true,
             "faceRegisteredAt" to System.currentTimeMillis()
         )
 

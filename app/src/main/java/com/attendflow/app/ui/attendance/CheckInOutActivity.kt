@@ -92,20 +92,13 @@ class CheckInOutActivity : AppCompatActivity() {
                         binding.tvCheckInDetail.text = "Check-In Time: --"
                         binding.tvCheckOutDetail.text = "Check-Out Time: --"
                         binding.tvWorkingHoursDetail.text = "Working Hours: --"
-                        binding.btnCheckIn.isEnabled = true
-                        binding.btnCheckOut.isEnabled = false
                     } else {
                         binding.tvStatusTitle.text = "Status: ${attendance.status}"
                         binding.tvCheckInDetail.text = "Check-In Time: ${attendance.checkInTime}"
                         binding.tvCheckOutDetail.text = "Check-Out Time: ${if (attendance.checkOutTime.isBlank()) "--" else attendance.checkOutTime}"
                         binding.tvWorkingHoursDetail.text = "Working Hours: ${if (attendance.totalWorkingHours.isBlank()) "--" else attendance.totalWorkingHours}"
 
-                        if (attendance.checkInTime.isNotBlank() && attendance.checkOutTime.isBlank()) {
-                            binding.btnCheckIn.isEnabled = false
-                            binding.btnCheckOut.isEnabled = true
-                        } else if (attendance.checkOutTime.isNotBlank()) {
-                            binding.btnCheckIn.isEnabled = false
-                            binding.btnCheckOut.isEnabled = false
+                        if (attendance.checkOutTime.isNotBlank()) {
                             binding.tvStatusTitle.text = "Attendance Completed for Today"
                         }
                     }
@@ -124,6 +117,7 @@ class CheckInOutActivity : AppCompatActivity() {
                 is Resource.Success -> {
                     binding.progressBar.visibility = View.GONE
                     Toast.makeText(this, resource.data, Toast.LENGTH_SHORT).show()
+                    viewModel.loadTodayAttendance()
                 }
                 is Resource.Error -> {
                     binding.progressBar.visibility = View.GONE
@@ -135,6 +129,17 @@ class CheckInOutActivity : AppCompatActivity() {
 
     private fun setupListeners() {
         binding.btnCheckIn.setOnClickListener {
+            val attendance = viewModel.attendanceState.value?.data
+            if (attendance != null && attendance.checkInTime.isNotBlank()) {
+                val message = if (attendance.checkOutTime.isNotBlank()) {
+                    "Attendance for today is already completed."
+                } else {
+                    "You have already checked in for today. Please check out when ready."
+                }
+                Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
+
             verifyLocationAndProceed { lat, lng, acc, workplace ->
                 pendingAction = { viewModel.checkIn(lat, lng, accuracy = acc, workplaceId = workplace.workplaceId, workplaceName = workplace.officeName) }
                 launchFaceVerification()
@@ -142,6 +147,16 @@ class CheckInOutActivity : AppCompatActivity() {
         }
 
         binding.btnCheckOut.setOnClickListener {
+            val attendance = viewModel.attendanceState.value?.data
+            if (attendance == null || attendance.checkInTime.isBlank()) {
+                Toast.makeText(this, "Please check in first before checking out.", Toast.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
+            if (attendance.checkOutTime.isNotBlank()) {
+                Toast.makeText(this, "Attendance for today is already completed.", Toast.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
+
             verifyLocationAndProceed { lat, lng, acc, _ ->
                 pendingAction = { viewModel.checkOut(lat, lng, accuracy = acc) }
                 launchFaceVerification()

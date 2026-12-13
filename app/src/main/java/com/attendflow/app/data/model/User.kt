@@ -16,7 +16,7 @@ data class User(
     val isFaceRegistered: Boolean = false,
     val faceImageUrl: String = "",
     val faceFeatureVector: List<Double> = emptyList(),
-    val isFaceApproved: Boolean = true,
+    val isFaceApproved: Boolean = false,
     val isActive: Boolean = true,
     val assignedWorkplaceIds: List<String> = emptyList()
 ) {
